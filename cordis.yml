@@ -1,0 +1,28 @@
+# 这个文件描述"应用由哪些插件组成"。Loader 按它加载、卸载插件。
+# 改这个文件并保存同样会生效，而且只有变化的那一项会被重新处理。
+
+# ---- 基础设施：都是 deepseek-harness 仓库里现成的插件 ----
+- id: logger            # 把日志打印到终端
+  name: '@deepseek-ai/cordis-plugin-logger-console'
+- id: timer              # 定时器服务
+  name: '@deepseek-ai/cordis-plugin-timer'
+- id: hmr                # 热更新：监听下面的目录，文件变了就重载对应的插件
+  name: '@deepseek-ai/dsh-hmr'
+  config:
+    root: ['.']
+
+# ---- 下面是自己写的插件，都在 plugins/ 目录里 ----
+- id: clock              # 每秒发一个事件
+  name: './plugins/clock.js'
+- id: greeter            # 提供 greeter 服务
+  name: './plugins/greeter.js'
+  config:
+    greeting: 你好吗      # 改这句话试试
+  disabled: true
+- id: greeter-loud       # greeter 服务的另一个提供方。同一个服务名同一时间只能有一个启用
+  name: './plugins/greeter-loud.js'
+  # disabled: true
+- id: reporter           # 使用 greeter 服务
+  name: './plugins/reporter.js'
+- id: watchdog           # 有插件没在运行时提醒一句
+  name: './plugins/watchdog.js'

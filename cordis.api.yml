@@ -1,0 +1,34 @@
+# 这是同一个 plugins/ 目录组成的另一个应用：一个带 HTTP 接口的后端。
+# 启动：node run.mjs cordis.api.yml
+#
+# 一个请求的流向：
+#   curl 或浏览器 → webserver → gateway → 接口插件
+
+# ---- 基础设施 ----
+- id: logger
+  name: '@deepseek-ai/cordis-plugin-logger-console'
+- id: timer
+  name: '@deepseek-ai/cordis-plugin-timer'
+- id: hmr                # 热更新
+  name: '@deepseek-ai/dsh-hmr'
+  config:
+    root: ['.']
+- id: webserver          # HTTP 服务器
+  name: './plugins/webserver.js'
+  config:
+    port: 3091
+- id: gateway            # 把 /api/... 的请求转给接口插件
+  name: './plugins/gateway.js'
+
+# ---- 业务：只管数据，不是接口 ----
+- id: session-store      # 会话数据，放在内存里
+  name: './plugins/session-store.js'
+
+# ---- 接口插件：加一个插件，就多一组接口，gateway 不用改 ----
+- id: api-session        # /api/session/*
+  name: './plugins/api-session.js'
+- id: api-system         # /api/system/*
+  name: './plugins/api-system.js'
+
+- id: watchdog           # 有插件没在运行时提醒一句
+  name: './plugins/watchdog.js'

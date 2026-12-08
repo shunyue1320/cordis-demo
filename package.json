@@ -1,0 +1,19 @@
+{
+  "name": "cordis-demo",
+  "private": true,
+  "type": "module",
+  "description": "用 DeepSeek Harness 自带的 Cordis 写的一个最小示例",
+  "scripts": {
+    "start": "node run.mjs",
+    "start:api": "node run.mjs cordis.api.yml"
+  },
+  "dependencies": {
+    "@deepseek-ai/cordis": "link:../deepseek-harness/vendor/cordis",
+    "@deepseek-ai/cordis-plugin-include": "link:../deepseek-harness/vendor/include",
+    "@deepseek-ai/cordis-plugin-loader": "link:../deepseek-harness/vendor/loader",
+    "@deepseek-ai/cordis-plugin-logger-console": "link:../deepseek-harness/vendor/logger-console",
+    "@deepseek-ai/cordis-plugin-timer": "link:../deepseek-harness/vendor/timer",
+    "@deepseek-ai/dsh-hmr": "link:../deepseek-harness/packages/boot/hmr",
+    "@deepseek-ai/schemastery": "link:../deepseek-harness/vendor/schemastery"
+  }
+}

@@ -1,0 +1,31 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    dependencies:
+      '@deepseek-ai/cordis':
+        specifier: link:../deepseek-harness/vendor/cordis
+        version: link:../deepseek-harness/vendor/cordis
+      '@deepseek-ai/cordis-plugin-include':
+        specifier: link:../deepseek-harness/vendor/include
+        version: link:../deepseek-harness/vendor/include
+      '@deepseek-ai/cordis-plugin-loader':
+        specifier: link:../deepseek-harness/vendor/loader
+        version: link:../deepseek-harness/vendor/loader
+      '@deepseek-ai/cordis-plugin-logger-console':
+        specifier: link:../deepseek-harness/vendor/logger-console
+        version: link:../deepseek-harness/vendor/logger-console
+      '@deepseek-ai/cordis-plugin-timer':
+        specifier: link:../deepseek-harness/vendor/timer
+        version: link:../deepseek-harness/vendor/timer
+      '@deepseek-ai/dsh-hmr':
+        specifier: link:../deepseek-harness/packages/boot/hmr
+        version: link:../deepseek-harness/packages/boot/hmr
+      '@deepseek-ai/schemastery':
+        specifier: link:../deepseek-harness/vendor/schemastery
+        version: link:../deepseek-harness/vendor/schemastery
