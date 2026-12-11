@@ -1,0 +1,51 @@
+{
+    // 各属性的含义可以鼠标悬停查看。F5 启动，在弹出的菜单里选一个配置。
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "node",
+            "request": "launch",
+            "name": "基础版（clock / greeter）",
+            // 关键的一行：VS Code 从 Dock 启动时，PATH 里没有 nvm 的 node。
+            // runtimeVersion 让调试器自己去 ~/.nvm/versions/node/v24.22.3/ 找 node。
+            "runtimeVersion": "24.22.3",
+            "program": "${workspaceFolder}/run.mjs",
+            // 在集成终端里运行：日志带颜色，体验和手动 node run.mjs 一样
+            "console": "integratedTerminal",
+            // 跳过 node 内部和 deepseek-harness 里的框架代码，
+            // 这样 F11 单步只会停在这个 demo 自己的文件里
+            "skipFiles": [
+                "<node_internals>/**",
+                "**/deepseek-harness/**"
+            ]
+        },
+        {
+            "type": "node",
+            "request": "launch",
+            "name": "后端接口版（gateway + 接口插件）",
+            "runtimeVersion": "24.22.3",
+            "program": "${workspaceFolder}/run.mjs",
+            "args": ["cordis.api.yml"],
+            "console": "integratedTerminal",
+            "skipFiles": [
+                "<node_internals>/**",
+                "**/deepseek-harness/**"
+            ]
+        },
+        {
+            "type": "node",
+            "request": "launch",
+            "name": "后端接口版 · 单步进入框架",
+            // 和上一条相同，但不跳过 deepseek-harness 的代码：
+            // F11 可以走进 Cordis / Loader / HMR 的真实实现。
+            // 注意那些是构建后的 JS（lib/index.js），没有 sourcemap。
+            "runtimeVersion": "24.22.3",
+            "program": "${workspaceFolder}/run.mjs",
+            "args": ["cordis.api.yml"],
+            "console": "integratedTerminal",
+            "skipFiles": [
+                "<node_internals>/**"
+            ]
+        }
+    ]
+}

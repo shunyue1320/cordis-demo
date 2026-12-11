@@ -60,6 +60,15 @@ node run.mjs
 
 后端接口版是另一份配置，启动方法见下面的“后端接口版”一节。
 
+## 用 VS Code 调试
+
+`.vscode/launch.json` 已配好，按 F5 在三个配置里选一个。关键的一行是 `"runtimeVersion": "24.22.3"`：
+从 Dock 启动的 VS Code 环境变量里没有 nvm 的路径，按 PATH 找不到 `node`；这个字段让调试器自己去 `~/.nvm/versions/node/` 下找。
+
+- 断点打在 `plugins/*.js`、`lib/remote.js` 里就行。调试中修改插件文件并保存，热更新照常生效，断点会自动绑到新代码上。
+- 前两条配置会跳过 `deepseek-harness` 里的框架代码，F11 单步只停在本 demo 的文件里；第三条不跳过，能走进 Cordis / Loader / HMR 的真实实现（是构建后的 JS，没有 sourcemap）。
+- 停止用调试工具栏的红色方块。调“后端接口版”时另开一个终端用 curl 调接口（见下文），断点就会命中。
+
 ## 动手做几个实验
 
 让程序一直运行，改完文件看终端。按 Ctrl-C 才会停。
